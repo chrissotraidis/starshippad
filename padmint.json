@@ -14,7 +14,7 @@
         "v64"
       ],
       "when": "in-app",
-      "description": "Your own supported Star Fox 64 ROM, chosen in the app after installation. The build does not read it."
+      "description": "Your own supported Star Fox 64 ROM. After installation, copy it into the StarshipPad folder in Files, then return to the app and choose Rescan. The build does not read it."
     }
   ],
   "targets": {
@@ -65,13 +65,18 @@
         "name": "cmake",
         "version_args": [
           "--version"
-        ]
+        ],
+        "min_version": "3.24",
+        "player": true,
+        "note": "Install CMake 3.24 or newer: brew install cmake. The native Mac archive build also needs the host libraries listed in the pkgconf setup note."
       },
       {
         "name": "ninja",
         "version_args": [
           "--version"
-        ]
+        ],
+        "player": true,
+        "note": "Install Ninja: brew install ninja"
       },
       {
         "name": "python3",
@@ -84,14 +89,27 @@
         "version_args": [
           "--version"
         ],
-        "note": "brew install pkgconf (see README for the full Homebrew list)"
+        "player": true,
+        "note": "Native Mac archive setup: brew install pkgconf sdl2 glew libzip nlohmann-json tinyxml2 libogg libvorbis. This check verifies pkgconf only, not library readiness."
       },
       {
         "name": "xcodebuild",
         "version_args": [
           "-version"
         ],
-        "note": "Install Xcode and its iOS platform"
+        "player": true,
+        "note": "Install full Xcode and its iOS platform (Command Line Tools alone are not enough). Complete first-launch setup, then select Xcode in Xcode > Settings > Locations > Command Line Tools."
+      },
+      {
+        "name": "xcrun",
+        "label": "Xcode iOS SDK",
+        "version_args": [
+          "--sdk",
+          "iphoneos",
+          "--show-sdk-path"
+        ],
+        "player": true,
+        "note": "Install full Xcode and its iOS platform (Command Line Tools alone are not enough). Complete first-launch setup, then select Xcode in Xcode > Settings > Locations > Command Line Tools."
       }
     ]
   },
