@@ -4,12 +4,23 @@ StarshipPad builds only from this repository. Starship, LibUltraShip, and
 Torch are pinned, disposable source inputs; the scripts disable their push
 URLs and never publish changes to them.
 
+## Install options
+
+| Option | Status | What it means |
+|---|---|---|
+| Make your own IPA with PadMint | **Available** | On an Apple Silicon Mac, or on [GitHub's free Mac](https://github.com/chrissotraidis/padmint#github-cloud-build-no-mac-needed) without one, [PadMint](https://github.com/chrissotraidis/padmint/releases/latest) builds StarshipPad from this repository's latest release. See [Get started](../README.md#get-started). |
+| Local signed iPhone/iPad build | **In device testing** | Development builds have been signed, installed, and launched on a physical iPhone 14 and 12.9-inch iPad Pro |
+| Simulator | **Tested** | Best path for repeatable development and UI validation. It does not prove physical control feel |
+| Public signed download | **Not available** | No official downloadable signed build is published |
+| App Store / TestFlight | **Not announced** | No listing or public beta exists |
+
 ## Requirements
 
 - macOS with Xcode and its command-line tools
 - Homebrew
 - iOS/iPadOS 16 or later
 - a legally acquired supported Star Fox 64 ROM for first-run extraction
+- optionally, an iOS-compatible extended gamepad over Bluetooth or USB
 - for physical-device installation: an Apple ID configured in Xcode, a unique
   bundle identifier, and a registered iPhone or iPad
 
@@ -196,3 +207,63 @@ Build and device-launch proof does not close the controller gate. A physical
 controller model still needs the protocol above before its gameplay,
 reconnect, and rumble behavior can be called verified; see
 [`remaining-work.md`](remaining-work.md).
+
+## Diagnostics
+
+The rolling iOS diagnostics flush immediately to the existing rolling
+`Documents/logs/Starship.log`. Session, lifecycle, game, mission, player, and
+cutscene state changes are recorded alongside periodic heartbeats for
+post-crash context. Apple `.ips` reports remain the native stack source. The
+signed build was installed and run on the physical iPad with the ROM, extracted
+archive, save, touch layout, and preferences preserved. The controller
+configuration retained every existing value and added default SDL mappings for
+the newly usable secondary player ports.
+
+## Reproducible and ROM-free
+
+```mermaid
+flowchart LR
+    A["StarshipPad scripts"] --> B["Pinned upstream source"]
+    B --> C["Maintained iOS patches"]
+    C --> D["Native iOS app"]
+    E["Your supported ROM"] --> F["Files-visible app folder"]
+    D --> G["Private local extraction"]
+    F --> G
+    G --> H["Local archive and gameplay"]
+```
+
+The compile never reads your ROM. Your ROM is introduced only after
+installation. Before publishing or sharing a package:
+
+```sh
+scripts/check-repo-safety.sh
+scripts/package-ios.sh
+REQUIRE_SIGNED=1 scripts/package-ios.sh
+```
+
+The last command must reject the repository's intentionally unsigned
+reproducibility artifact. A release candidate must instead contain a valid
+signature and provisioning profile while still containing no ROM or
+ROM-derived game archive.
+
+## Project map
+
+| Path | Purpose |
+|---|---|
+| [`scripts/build-ios.sh`](../scripts/build-ios.sh) | Complete Simulator or unsigned device build |
+| [`scripts/package-ios.sh`](../scripts/package-ios.sh) | Package, signature, and forbidden-data audit |
+| [`scripts/check-repo-safety.sh`](../scripts/check-repo-safety.sh) | Tree, history, patch, script, credential, and game-data gate |
+| [`patches/`](../patches/) | StarshipPad changes replayed onto exact upstream revisions |
+| [`docs/BUILDING.md`](BUILDING.md) | Build, signing, installation, and test guide |
+| [`docs/CONTROLS.md`](CONTROLS.md) | Player-facing touch and controller behavior |
+| [`docs/touch-controls-design.md`](touch-controls-design.md) | Touch geometry, bindings, and interaction contract |
+| [`docs/RELEASE_CHECKLIST.md`](RELEASE_CHECKLIST.md) | Source and package release gates |
+| [`docs/LICENSES.md`](LICENSES.md) | Final permissive dependency-license inventory |
+| [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md) | Notices distributed with source and app bundles |
+| [`docs/ASSET_AND_TRADEMARK_NOTICE.md`](ASSET_AND_TRADEMARK_NOTICE.md) | Game-data, screenshot, asset, and trademark boundaries |
+| [`docs/remaining-work.md`](remaining-work.md) | Authoritative evidence ledger and open hardware gates |
+| [`docs/future-work.md`](future-work.md) | Controller and visual-pack follow-ups |
+| `ref/` | Ignored local ROM/reference area; never published |
+
+Generated sources, build directories, artifacts, ROMs, extracted assets, and
+ROM-derived archives are ignored and rejected by the safety audit.

@@ -1,31 +1,31 @@
 # StarshipPad
 
 <p align="center">
-  <strong>Starship (Star Fox 64), adapted for iPhone and iPad as StarshipPad.</strong><br>
-  Native Metal rendering, touch flight controls, native controller input,
-  Files-based setup, and separate experimental phone and tablet layouts.
+  <img src="ios-assets/AppIcon.png" width="128" height="128" alt="StarshipPad app icon">
 </p>
 
 <p align="center">
-  <a href="https://github.com/chrissotraidis/starshippad/actions/workflows/ios-build.yml"><img alt="StarshipPad iOS build" src="https://github.com/chrissotraidis/starshippad/actions/workflows/ios-build.yml/badge.svg"></a>
-  <img alt="iOS and iPadOS 16 or newer" src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-16%2B-0A84FF?logo=apple">
+  <img alt="iOS and iPadOS 16+" src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-16%2B-0A84FF?logo=apple">
   <img alt="Metal renderer" src="https://img.shields.io/badge/renderer-Metal-5E5CE6">
-  <img alt="Physical iPhone and iPad testing" src="https://img.shields.io/badge/physical%20devices-in%20testing-30D158">
-  <img alt="Custom touch layouts are experimental" src="https://img.shields.io/badge/custom%20touch-experimental-64D2FF">
+  <img alt="Starship source port" src="https://img.shields.io/badge/game%20code-Starship%20source%20port-FF9F0A">
+  <img alt="Experimental" src="https://img.shields.io/badge/status-experimental-FFD60A">
   <img alt="Game data not included" src="https://img.shields.io/badge/game%20data-not%20included-FF453A">
   <a href="https://github.com/chrissotraidis/padmint"><img alt="Build StarshipPad with PadMint" src="https://img.shields.io/badge/PadMint-build%20your%20own-3EB489"></a>
   <a href="https://discord.gg/xwHfUD2bxW"><img alt="Join the StarshipPad Discord" src="https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&amp;logoColor=white"></a>
 </p>
 
-StarshipPad turns the complete
-[Starship](https://github.com/HarbourMasters/Starship) source port into a
-native iOS/iPadOS application. Build it on a Mac, import your own supported
-Star Fox 64 ROM through Files, and fly by touch or connect a compatible
-controller—no keyboard required.
+**Star Fox 64 on iPhone and iPad, through the Starship source port with native Metal rendering.**
+StarshipPad brings touch flight controls, controller support, Files-based setup
+and separate phone and tablet layouts to Star Fox 64. Supply your own supported
+copy of the game.
 
-This repository contains the mobile integration, maintained source patches,
-tests, and reproducible build scripts. It does **not** contain Star Fox 64, a
-ROM, extracted Nintendo assets, or a playable ROM-derived archive.
+StarshipPad turns the complete [Starship](https://github.com/HarbourMasters/Starship)
+source port by Harbour Masters into a native iOS and iPadOS app. Import your own
+Star Fox 64 ROM through Files, then fly by touch or with a compatible
+controller, with no keyboard required. This repository holds the mobile
+integration, maintained source patches, tests and reproducible build scripts.
+It contains no Star Fox 64, ROM, extracted Nintendo assets or playable
+ROM-derived archive.
 
 > [!NOTE]
 > **AI disclosure:** StarshipPad uses substantial AI assistance for code, tests,
@@ -34,131 +34,44 @@ ROM, extracted Nintendo assets, or a playable ROM-derived archive.
 > Build, test and device records describe what was checked. This disclosure
 > concerns StarshipPad's workflow, not the authorship of its upstream projects.
 
-## Install status
+<a id="get-started"></a>
+## Get StarshipPad
 
-| Option | Status | What it means |
-|---|---|---|
-| Local signed iPhone/iPad build | **In device testing** | The current development build has been signed, installed, and launched on a physical iPhone 14 and 12.9-inch iPad Pro |
-| Simulator | **Tested** | Best path for repeatable development and UI validation; it does not prove physical control feel |
-| Make your own IPA with PadMint | **Available** | On an Apple Silicon Mac, or on [GitHub's free Mac](https://github.com/chrissotraidis/padmint#no-mac-build-on-githubs-mac) without one, [PadMint](https://github.com/chrissotraidis/padmint/releases/latest) builds StarshipPad from this repository's latest release (v0.2.2, which adds the external-display window fix and Show Touch Controls with controller auto-hide). The local v0.2.3 candidate adds support for iPad TV orientations. See [Get started](#get-started). |
-| Public signed download | **Not available** | No official downloadable signed build is published |
-| App Store / TestFlight | **Not announced** | No listing or public beta exists |
+Releases publish no app. StarshipPad is compiled from the Starship
+decompilation, so each release holds only a PadMint recipe and checksums, and
+[PadMint](https://github.com/chrissotraidis/padmint) makes your own copy.
 
-## Current build status
-
-Releases publish no app: StarshipPad is compiled from the Starship
-decompilation, so you make your own with PadMint (see [Get started](#get-started)).
-Star Fox 64 game data is never included; you import it from your own legally
-acquired supported ROM.
-
-The current development build has also reached gameplay on both attached
-devices. The accepted iPad controls are working well in hands-on testing. The
-experimental phone layout is usable and persists its separate configuration,
-and the compact settings interface now uses a readable scale, larger touch
-targets, and direct swipe scrolling. The latest far-right Menu-over-Start
-phone default has passed Simulator interaction checks and still requires
-physical-device acceptance. Phone control comfort, audio routes, controller
-models, reconnect, rumble, thermals, and sustained performance remain open
-validation work.
-
-Simulator Files import, extraction, cached relaunch, lifecycle persistence,
-and the full default touch-action matrix have passed. An unsigned arm64
-iPhoneOS build and ROM-free package audit also pass. The workflow badge above
-shows the current hosted-CI result; detailed engineering evidence and open
-hardware gates remain recorded in
-[`docs/remaining-work.md`](docs/remaining-work.md).
-
-Preview 5 retains the compact iOS diagnostic breadcrumbs introduced in
-Preview 3 and repairs stale SDL2 controller ownership in LibUltraShip's
-existing ControlDeck. Valid connected devices retain their player port;
-detached handles are closed, held input is cleared, a sole returning physical
-controller reclaims Player 1, and additional controllers take the next free
-port. Reconciliation runs at startup, controller events, foreground resume,
-and a bounded active check without restarting the controller subsystem.
-
-The rolling iOS diagnostics flush immediately to the
-existing rolling `Documents/logs/Starship.log`. Session, lifecycle, game,
-mission, player, and cutscene state changes are recorded alongside periodic
-heartbeats. The signed build was installed and run on the physical iPad with
-the ROM, extracted archive, save, touch layout, and preferences preserved;
-the controller configuration retained every existing value and added default
-SDL mappings for the newly usable secondary player ports.
-
-## Get started
-
-**The easy way:** on a Mac with Xcode, install the build libraries once:
+You need an Apple Silicon Mac with Xcode, [Homebrew](https://brew.sh), your own
+supported Star Fox 64 ROM, and AltStore Classic, SideStore or Sideloadly.
+Install the build libraries once, in Terminal:
 
 ```sh
 brew install cmake ninja pkgconf sdl2 glew nlohmann-json libzip \
   tinyxml2 libogg libvorbis
 ```
 
-then download [PadMint](https://github.com/chrissotraidis/padmint/releases/latest), unzip it,
-double-click `PadMint.command` and choose StarshipPad. PadMint builds the app from this
-repository's latest release and saves an unsigned IPA in your Downloads folder. Install it with
-your sideloading tool, copy your ROM into the StarshipPad folder in Files, then
-return to the app and choose **Rescan** (see [First flight](#first-flight)).
+1. Download [PadMint](https://github.com/chrissotraidis/padmint/releases/latest),
+   unzip it and double-click `PadMint.command`.
+2. Choose StarshipPad. PadMint builds the app from this repository's
+   [latest release](https://github.com/chrissotraidis/starshippad/releases/latest)
+   and saves an unsigned IPA in your Downloads folder.
+3. Install the IPA with your sideloading tool, then add your ROM as described
+   under [First flight](#first-flight).
 
-**No Mac?** You can build the iPhone and iPad app on GitHub's free Mac from Windows,
-Linux or any computer with a web browser: follow
-[PadMint's steps](https://github.com/chrissotraidis/padmint#no-mac-build-on-githubs-mac).
+Keep the IPA you made for yourself.
 
-**By hand:**
+**No Mac?** You can build the iPhone and iPad app on GitHub's free Mac from
+Windows, Linux or any computer with a web browser. Follow
+[PadMint's GitHub Cloud Build steps](https://github.com/chrissotraidis/padmint#github-cloud-build-no-mac-needed).
 
-You need:
+**Updating:** run PadMint again for the newer release and install the new copy
+over the old one with the same tool and Apple ID, and your saves stay.
 
-- a Mac with Xcode and its command-line tools;
-- [Homebrew](https://brew.sh);
-- your own legally acquired supported Star Fox 64 ROM;
-- optionally, an iOS-compatible extended gamepad over Bluetooth or USB; and
-- an Apple ID configured in Xcode only if you want a physical-device build.
-
-Install build dependencies:
-
-```sh
-brew install cmake ninja pkgconf sdl2 glew nlohmann-json libzip \
-  tinyxml2 libogg libvorbis
-```
-
-Clone and build:
-
-```sh
-git clone https://github.com/chrissotraidis/starshippad.git
-cd starshippad
-
-# iPad/iPhone Simulator
-scripts/build-ios.sh --simulator
-
-# Unsigned physical-device product
-scripts/build-ios.sh --device
-```
-
-For a personally signed build:
-
-```sh
-DEVELOPMENT_TEAM=ABCDE12345 \
-BUNDLE_ID=com.yourname.starshippad \
-scripts/build-ios.sh --device
-```
-
-Replace `ABCDE12345` with your 10-character Apple development-team identifier
-and use a bundle identifier registered to you. The Simulator and device
-products are written to:
-
-```text
-build-ios-sim/Release-iphonesimulator/StarshipPad.app
-build-ios/Release-iphoneos/StarshipPad.app
-```
-
-See
-[`docs/BUILDING.md`](docs/BUILDING.md) for installation, signing, controller,
-and package-audit details.
-
-## First flight
+### First flight
 
 StarshipPad never downloads or bundles game data. Use a supported US
-Star Fox 64 1.0 or 1.1 ROM to create the base local archive; supported
-Japanese, European, Spanish, and Chinese ROMs are optional voice-pack inputs.
+Star Fox 64 1.0 or 1.1 ROM to create the base local archive. Supported
+Japanese, European, Spanish and Chinese ROMs are optional voice-pack inputs.
 
 1. Launch StarshipPad once so iOS creates its Files-visible folder.
 2. Open **Files → On My iPhone/iPad → StarshipPad**.
@@ -171,147 +84,57 @@ Japanese, European, Spanish, and Chinese ROMs are optional voice-pack inputs.
 Supported regional inputs are routed to the Voice Pack path instead of being
 treated as an unsupported base ROM. Extraction and generated data stay in the
 app container. **Settings → Language → Voice Pack** scans only for a supported
-regional ROM and installs it in the background; it never rebuilds the US base
+regional ROM and installs it in the background. It never rebuilds the US base
 archive.
 
-## Controllers
+## Current status
 
-StarshipPad uses Apple's native GameController framework through SDL. Pair a
-compatible extended gamepad with iOS over Bluetooth or connect one by USB,
-then launch the game—there is no StarshipPad-specific driver or pairing step.
+StarshipPad 0.2.3 (build 9) is the current release. On a TV or monitor
+connected to an iPad, the game now comes up the right way up and fills the
+screen, and the TV no longer stays black when the game goes full screen. In
+November 2026 it was installed over the previous build on an iPad Pro, with
+saves kept, and played on a 1280×720 TV with a controller.
 
-- **Connect and play:** iOS-recognized MFi, Xbox, PlayStation, and other
-  SDL-compatible extended gamepads use the standard controller path.
-- **Automatic takeover:** a physical controller becomes Player 1 and analog
-  touch pauses; disconnecting it restores analog touch automatically.
-- **Stable reconnect:** stale handles are closed, held buttons and axes are
-  released, and a returning controller reclaims its available player port.
-- **Multiple players:** additional physical controllers take the next free
-  player port without moving Player 1.
-- **Native mapping:** review or rebind controls under
-  **Settings → Controller → Controller Mapping**.
-- **Touch stays available:** the visible touch buttons continue through their
-  keyboard fallback while a physical controller is connected.
-
-Compatibility ultimately depends on iOS recognizing the device and exposing
-an Extended Gamepad profile. Deterministic fake-SDL coverage proves ownership,
-neutral input, and foreground reconciliation; individual physical Bluetooth,
-wired, natural-sleep, full-mapping, rumble, and two-controller scenarios remain
-hardware-validation items.
-
-## Touch controls
-
-The default flight deck is arranged for a landscape device held at both
-edges. It starts with HarkinianPad's native-button, pass-through-overlay,
-safe-area, and persistent-menu mechanism, then applies Starship-specific
-bindings and continuous analog flight input.
-
-- **Left grip:** bank-left Z, full D-pad, and analog flight stick.
-- **Right grip:** R and Pause, A/B/Z face cluster, and the yellow C-button
-  action diamond.
-- **C diamond:** View up, Brake down, Boost left, Talk right.
-- **Menu:** `•••` remains available even when gameplay controls are hidden.
-- **Toggle:** **Settings → Controller → Touch Controls** removes or restores
-  gameplay controls without a restart.
-- **Customize:** enable **Experimental Custom Touch Layout**, then choose
-  **Customize Touch Layout** to move, resize, or hide controls. Phone and
-  tablet configurations are stored separately.
-- **Default:** disabling the experiment immediately restores the accepted
-  fixed layout without deleting the saved custom profiles.
-- **Fallback:** disabling Analog Touch preserves the complete eight-way
-  keyboard path.
-
-| Touch control | Action |
-|---|---|
-| Stick | Analog flight and aiming |
-| A | Fire; hold for charge shot |
-| B | Bomb |
-| Z / R | Bank left/right; ordinary double-tap for barrel roll |
-| C-Left / C-Down | Boost / Brake |
-| Boost + stick-down | Somersault |
-| Brake + stick-down | All-range U-turn |
-| C-Up / C-Right | View / answer wingman |
-| Start | Pause |
-| D-pad | Full game/menu D-pad input |
-| `•••` | Open or close the LibUltraShip menu |
-
-All default gameplay targets are safe-area aware and at least 44 points.
-Opening the menu cancels held inputs and hides the flight deck; closing it
-restores the deck only when Touch Controls remains enabled.
-
-Custom layouts remain opt-in while they are evaluated on physical hardware.
-The compact-phone LibUltraShip interface supports direct swipe scrolling in
-Simulator, and the phone default places Menu above Start at the far-right
-edge. The accepted fixed controls remain the primary path until the wider
-phone/tablet interaction matrix passes on physical hardware.
-
-The exact layout, SDL bindings, accessibility contract, and evidence boundary
-are documented in
-[`docs/touch-controls-design.md`](docs/touch-controls-design.md).
-
-## What works
+Development builds have been signed, installed and played on an iPhone 14 and
+a 12.9-inch iPad Pro. The iPad controls work well in hands-on testing. The
+experimental phone layout is usable and keeps its own configuration, and the
+compact settings screen has a readable scale, larger touch targets and direct
+swipe scrolling.
 
 | Area | Current result |
 |---|---|
 | Native app | arm64 iOS/iPadOS 16+ app builds through pinned Starship and LibUltraShip |
-| Rendering | Metal gameplay renders in Simulator and on the current physical iPhone/iPad test devices |
+| Rendering | Metal gameplay renders in Simulator and on the physical iPhone and iPad test devices |
 | Setup | Files import accepts supported `.z64`, `.v64`, and `.n64` files under any name |
 | Extraction | Threaded in-app Torch extraction, responsive progress, cached relaunch |
 | Regions | US base path plus JP/EU/Spanish/CN Voice Pack routing |
-| Touch | Complete default flight deck plus opt-in phone/tablet layouts; compact menu scrolling and the revised phone stack pass in Simulator |
-| Lifecycle | Background pause/config flush pass in Simulator; in-place device updates preserve local app data |
-| Diagnostics | Rolling iOS log flushes session/state breadcrumbs and periodic heartbeats for post-crash context; Apple `.ips` reports remain the native stack source |
-| Controllers | SDL2 through LibUltraShip ControlDeck and Apple's GameController backend; stale ownership, held-input release, stable ports, foreground reconciliation, and automatic touch fallback are regression-tested; the physical-controller matrix remains open |
+| Touch | Complete default flight deck plus opt-in phone and tablet layouts |
+| Lifecycle | Background pause and config flush pass in Simulator. In-place device updates preserve local app data |
+| Controllers | Stale ownership, held-input release, stable ports, foreground reconciliation and touch fallback are regression-tested. The physical-controller matrix remains open |
 | Packaging | ROM-free port archive, unsigned IPA, forbidden-file and signed-package gates |
 
-## Supported game
+Still open:
 
-| Game | Engine | Status |
-|---|---|---|
-| **Star Fox 64** | [HarbourMasters/Starship](https://github.com/HarbourMasters/Starship) | Supported with a legally acquired matching ROM |
-| Other Nintendo 64 games | Other source ports | Not supported by this application |
+- Phone control comfort. The far-right Menu-over-Start phone default has passed
+  Simulator checks and still needs physical-device acceptance.
+- Speaker, headphone, Bluetooth and interruption audio on a device.
+- Controller models, reconnect and rumble on hardware.
+- Thermals, sustained performance, and end-to-end regional Voice Pack
+  extraction.
 
-StarshipPad is a native source-port integration, not a general Nintendo 64
-emulator. Unrelated N64 ROMs cannot be substituted for supported Star Fox 64
-data.
-
-## Reproducible and ROM-free
-
-```mermaid
-flowchart LR
-    A["StarshipPad scripts"] --> B["Pinned upstream source"]
-    B --> C["Maintained iOS patches"]
-    C --> D["Native iOS app"]
-    E["Your supported ROM"] --> F["Files-visible app folder"]
-    D --> G["Private local extraction"]
-    F --> G
-    G --> H["Local archive and gameplay"]
-```
-
-The compile never reads your ROM. `scripts/build-ios.sh` fetches exact
-upstream revisions, disables their push URLs, applies the maintained patches,
-generates and audits Starship's ROM-free `starship.o2r`, and builds the app.
-Your ROM is introduced only after installation.
-
-Before publishing or sharing a package:
-
-```sh
-scripts/check-repo-safety.sh
-scripts/package-ios.sh
-REQUIRE_SIGNED=1 scripts/package-ios.sh
-```
-
-The last command must reject the repository's intentionally unsigned
-reproducibility artifact. A release candidate must instead contain a valid
-signature and provisioning profile while still containing no ROM or
-ROM-derived game archive.
+There is no App Store or TestFlight build. See the
+[evidence ledger and open hardware gates](docs/remaining-work.md) and
+[future work](docs/future-work.md).
 
 ## Frequently asked questions
 
 <details>
 <summary><strong>Where is the IPA?</strong></summary>
 
-There is no public IPA: StarshipPad is compiled from the Starship decompilation, so PadMint builds your own on an Apple Silicon Mac or on GitHub's free Mac. See [Get started](#get-started).
+There is no public IPA. StarshipPad is compiled from the Starship
+decompilation, so PadMint builds your own on an Apple Silicon Mac or on
+GitHub's free Mac. See [Get StarshipPad](#get-started).
+
 </details>
 
 <details>
@@ -319,39 +142,54 @@ There is no public IPA: StarshipPad is compiled from the Starship decompilation,
 
 No. You must provide your own legally acquired supported ROM. Do not open
 issues requesting game data or download links.
+
+</details>
+
+<details>
+<summary><strong>Can it play other N64 games?</strong></summary>
+
+No. StarshipPad is a native source-port integration of Star Fox 64, and
+unrelated Nintendo 64 ROMs can't be substituted for supported Star Fox 64 data.
+
+</details>
+
+<details>
+<summary><strong>How do the touch controls work?</strong></summary>
+
+The left grip has bank-left Z, a full D-pad and an analog flight stick. The
+right grip has R and Pause, the A/B/Z face cluster and the yellow C diamond
+(View up, Brake down, Boost left, Talk right). A fires (hold to charge), B drops
+a bomb, and a double tap on Z or R does a barrel roll. `•••` stays available
+when gameplay controls are hidden. **Settings → Controller → Touch Controls**
+turns the overlay off and on, and disabling **Analog Touch** switches the stick
+to an eight-way fallback. To rearrange controls, enable **Experimental Custom
+Touch Layout** and choose **Customize Touch Layout**. Phone and tablet layouts
+are stored separately. See the [controls guide](docs/CONTROLS.md).
+
 </details>
 
 <details>
 <summary><strong>Are these the HarkinianPad touch controls?</strong></summary>
 
-Yes. StarshipPad ports the same native UIKit button/stick overlay,
-safe-area/pass-through behavior, persistent menu button, and menu-visibility
-lifecycle. Its labels and bindings are adapted for Starship, and its stick
-adds a continuous SDL virtual-controller path for precision aiming. It also
-adds an opt-in custom editor with separately persisted phone and tablet
-profiles; the accepted fixed controls remain available while that experiment
-is validated.
-</details>
+Yes. StarshipPad ports the same native UIKit button and stick overlay,
+safe-area and pass-through behavior, persistent menu button and menu-visibility
+lifecycle from [HarkinianPad](https://github.com/chrissotraidis/harkinianpad).
+Its labels and bindings are adapted for Starship, and its stick adds a
+continuous SDL virtual-controller path for precision aiming.
 
-<details>
-<summary><strong>Can I hide touch controls and get them back?</strong></summary>
-
-Yes. The persistent `•••` button keeps the menu reachable. Open
-**Settings → Controller** and toggle **Touch Controls**. Analog Touch can be
-disabled independently to use the eight-way fallback. To rearrange controls,
-enable **Experimental Custom Touch Layout**, then choose **Customize Touch
-Layout**.
 </details>
 
 <details>
 <summary><strong>Does it support physical controllers?</strong></summary>
 
-Starship's existing SDL controller mappings and Apple's controller frameworks
-are present. A connected SDL-compatible controller automatically takes Player
-1 priority while the touch buttons remain available as a fallback; analog
-touch returns when the controller disconnects. No MFi, Xbox, or PlayStation
-model has been physically verified in this repository yet, so gameplay,
-reconnect, and rumble remain open.
+Yes, through Apple's GameController framework and SDL. Pair an iOS-recognized
+MFi, Xbox, PlayStation or other extended gamepad and launch the game. A
+controller assigned to Player 1 hides the touch controls while **Auto-hide
+Touch Controls with Controller** is on, and **Settings → Controller → Show
+Touch Controls** brings them back. Rebind buttons under **Settings →
+Controller → Controller Mapping**. No controller model has been physically
+verified in this repository yet, so gameplay, reconnect and rumble remain open.
+
 </details>
 
 <details>
@@ -359,58 +197,57 @@ reconnect, and rumble remain open.
 
 No. SDL audio initialization is proven in Simulator, but speaker, headphone,
 Bluetooth, interruption, and route-change behavior require physical hardware.
+
 </details>
 
-## Project map
+## Report a problem
 
-| Path | Purpose |
-|---|---|
-| [`scripts/build-ios.sh`](scripts/build-ios.sh) | Complete Simulator or unsigned device build |
-| [`scripts/package-ios.sh`](scripts/package-ios.sh) | Package, signature, and forbidden-data audit |
-| [`scripts/check-repo-safety.sh`](scripts/check-repo-safety.sh) | Tree, history, patch, script, credential, and game-data gate |
-| [`patches/`](patches/) | StarshipPad changes replayed onto exact upstream revisions |
-| [`docs/BUILDING.md`](docs/BUILDING.md) | Build, signing, installation, and test guide |
-| [`docs/touch-controls-design.md`](docs/touch-controls-design.md) | Touch geometry, bindings, and interaction contract |
-| [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) | Source and package release gates |
-| [`docs/LICENSES.md`](docs/LICENSES.md) | Final permissive dependency-license inventory |
-| [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) | Notices distributed with source and app bundles |
-| [`docs/ASSET_AND_TRADEMARK_NOTICE.md`](docs/ASSET_AND_TRADEMARK_NOTICE.md) | Game-data, screenshot, asset, and trademark boundaries |
-| [`docs/remaining-work.md`](docs/remaining-work.md) | Authoritative evidence ledger and open hardware gates |
-| [`docs/future-work.md`](docs/future-work.md) | Controller and visual-pack follow-ups |
-| `ref/` | Ignored local ROM/reference area; never published |
+[Open an issue](https://github.com/chrissotraidis/starshippad/issues/new) with
+your device and OS version, the StarshipPad version and build, touch or the
+controller model you used, and the steps that led to the problem. StarshipPad
+keeps a rolling log at `logs/Starship.log` in its Files folder. Review it and
+attach it, along with the Apple crash report (`.ips`) if the app closed. Report
+sensitive vulnerabilities as described in [Security](SECURITY.md).
+StarshipPad-specific issues belong here, not in Starship, LibUltraShip, Torch
+or their forks.
 
-Generated sources, build directories, artifacts, ROMs, extracted assets, and
-ROM-derived archives are ignored and rejected by the safety audit.
+Never attach or request game data. That includes ROMs, generated `.o2r`
+archives, saves, certificates and provisioning profiles.
 
-## Contributing and support
+## Build and contribute
 
-Read [`CONTRIBUTING.md`](CONTRIBUTING.md) before proposing a change and
-[`SECURITY.md`](SECURITY.md) before reporting a sensitive vulnerability.
-StarshipPad-specific issues belong in this repository, not in Starship,
-LibUltraShip, Torch, or their forks. Never attach or request game data.
+Development uses a Mac with Xcode and the Homebrew libraries above. The compile
+never reads your ROM. In a clean checkout:
+
+```sh
+scripts/check-repo-safety.sh
+scripts/build-ios.sh --simulator
+```
+
+Signed device builds, packaging, the controller test protocol and the project
+map are in the build instructions.
+
+[Build instructions](docs/BUILDING.md) · [Contribution guide](CONTRIBUTING.md) ·
+[Release checklist](docs/RELEASE_CHECKLIST.md) ·
+[Touch control design](docs/touch-controls-design.md)
 
 ## Community and support
 
 [Join the Discord](https://discord.gg/xwHfUD2bxW) for help and news. It is one
 community for StarshipPad and its sibling projects, such as KartPad, BlueWake
-and MeleePad: ask about setup, building with PadMint, and installing, share how
+and MeleePad. Ask about setup, building with PadMint and installing, share how
 it runs on your device, and hear about new releases first.
 
-Found a bug? [Open an
-issue](https://github.com/chrissotraidis/starshippad/issues) with your device,
-its OS version, and the steps that led to it.
+Found a bug? [Open an issue](https://github.com/chrissotraidis/starshippad/issues)
+with your device, its OS version and the steps that led to it.
 
-## Legal and acknowledgements
-
-StarshipPad is an unofficial community project. It is independent of and not
-endorsed by Nintendo, HarbourMasters, Starship, LibUltraShip, or Torch.
-Nintendo trademarks and copyrights belong to Nintendo.
+## License
 
 StarshipPad's original software and integration work are open source under the
-MIT license. Upstream Starship is distributed under the CC0 public-domain
-dedication, and every other third-party component retains its own license and
-copyright. Gameplay screenshots, Nintendo game data, and trademarks are
-outside StarshipPad's MIT license. Optional modification packs are not
+[MIT license](LICENSE). Upstream Starship is distributed under the CC0
+public-domain dedication, and every other third-party component retains its own
+license and copyright. Gameplay screenshots, Nintendo game data, and trademarks
+are outside StarshipPad's MIT license. Optional modification packs are not
 included and require their own permission. Details are in the
 [asset and trademark notice](docs/ASSET_AND_TRADEMARK_NOTICE.md), the
 [dependency inventory](docs/LICENSES.md), and the
@@ -419,8 +256,9 @@ included and require their own permission. Details are in the
 ## Legal
 
 StarshipPad is an unofficial, fan-made project. It is not affiliated with,
-endorsed by, or sponsored by Nintendo. Star Fox 64 and related names and marks
-are trademarks of Nintendo (and their respective owners). This repository
-contains no game data, ROMs, or extracted assets. To use it, you need your own
-legally obtained copy of the game, and you build it yourself on your own
-machine. Please don't share game files or builds made from them.
+endorsed by, or sponsored by Nintendo, HarbourMasters, Starship, LibUltraShip
+or Torch. Star Fox 64 and related names and marks are trademarks of Nintendo
+(and their respective owners). This repository contains no game data, ROMs, or
+extracted assets. To use it, you need your own legally obtained copy of the
+game, and you build it yourself on your own machine. Please don't share game
+files or builds made from them.
